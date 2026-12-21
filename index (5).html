@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أصدقاء بيت العيلة المصرية — مدرسة قفط الثانوية المشتركة</title>
+<style>
+@font-face{font-family:'Tajawal';src:url('qift-Tajawal-Regular.ttf')format('truetype');font-weight:400}
+@font-face{font-family:'Tajawal';src:url('qift-Tajawal-Medium.ttf')format('truetype');font-weight:500}
+@font-face{font-family:'Tajawal';src:url('qift-Tajawal-Bold.ttf')format('truetype');font-weight:700}
+@font-face{font-family:'Tajawal';src:url('qift-Tajawal-ExtraBold.ttf')format('truetype');font-weight:800}
+@font-face{font-family:'PlexAr';src:url('qift-IBMPlexSansArabic-Regular.ttf')format('truetype');font-weight:400}
+@font-face{font-family:'PlexAr';src:url('qift-IBMPlexSansArabic-Medium.ttf')format('truetype');font-weight:500}
+@font-face{font-family:'PlexAr';src:url('qift-IBMPlexSansArabic-SemiBold.ttf')format('truetype');font-weight:600}
+:root{
+--bg:#FBF7EE; --acc:#B85028; --acc-d:#9C421F; --sand:#E8DDD2;
+--ink:#423833; --ink2:#6B5F58; --w:#FEFDFA; --card:#FEFDFA;
+--sh:0 12px 26px rgba(184,80,40,.13), 0 2px 6px rgba(184,80,40,.08);
+}
+img{max-width:100%}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html{background:var(--bg)}
+body{width:100%;max-width:430px;margin:0 auto;background:var(--bg);color:var(--ink);font-family:'PlexAr',sans-serif;font-size:15px;line-height:1.9}
+a{text-decoration:none;color:inherit}
+h1,h2{font-family:'Tajawal';letter-spacing:0;color:var(--ink)}
+/* header */
+header{background:var(--acc);border-top:3px solid var(--sand);padding:15px 22px;display:flex;align-items:center;gap:12px}
+.mark{width:34px;height:auto;flex:none;display:block}
+.mark svg{width:21px;height:21px;stroke:var(--w)}
+.brand b{display:block;font-family:'Tajawal';font-weight:700;font-size:15px;color:var(--w);line-height:1.4}
+.brand span{display:block;font-size:10.5px;font-weight:400;color:var(--w);line-height:1.7}
+.menu{margin-inline-start:auto;display:flex;flex-direction:column;gap:4.5px;align-items:flex-end}
+.menu i{display:block;width:19px;height:2px;background:var(--w);border-radius:2px}
+.menu i:nth-child(2){width:12px}
+/* hero */
+.hero{padding:34px 22px 28px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-family:'Tajawal';font-weight:800;font-size:11.5px;color:var(--acc);letter-spacing:.2px;background:var(--w);border:1px solid var(--sand);border-radius:100px;padding:5px 13px}
+.kick em{width:6px;height:6px;border-radius:50%;background:var(--acc);display:block}
+h1{font-weight:800;font-size:45px;line-height:1.2;margin-top:12px}
+h1 span{display:block;white-space:nowrap}
+.rule{width:64px;height:3px;background:var(--acc);margin-top:22px}
+.hero p{margin-top:18px;font-size:16px;color:var(--ink);line-height:1.9}
+.cta{display:flex;gap:10px;margin-top:24px}
+.btn{flex:1;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Tajawal';font-weight:700;font-size:16px}
+.btn.p{background:var(--acc);color:var(--w);box-shadow:0 10px 22px rgba(184,80,40,.3)}
+.btn.p svg{stroke:var(--w)}
+.btn.s{border:2px solid var(--acc);color:var(--acc)}
+.btn svg{width:17px;height:17px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* section shells */
+.sec{padding:40px 22px 40px}
+.dark{background:var(--acc);color:var(--w)}
+.dark h2{color:var(--w)}
+.dark p{color:var(--w);font-weight:400}
+.eyebrow{display:flex;align-items:center;gap:9px;font-family:'Tajawal';font-weight:800;font-size:11.5px;color:var(--acc);letter-spacing:.3px}
+.eyebrow:after{content:"";flex:none;width:26px;height:3px;background:var(--acc)}
+.dark .eyebrow{color:var(--w)}
+.dark .eyebrow:after{background:var(--sand)}
+h2{font-weight:800;font-size:34px;line-height:1.28;margin-top:8px}
+.sec p{margin-top:12px;font-size:15px;line-height:1.9;color:var(--ink)}
+/* cards */
+.card{background:var(--card);border:1px solid var(--sand);border-radius:18px;box-shadow:var(--sh)}
+.quote{margin-top:20px;padding:20px 18px 16px;border-inline-start:4px solid var(--acc)}
+.quote p{font-family:'Tajawal';font-weight:500;font-size:17px;line-height:1.8;color:var(--ink);margin:0}
+.quote small{display:block;margin-top:10px;font-size:11px;font-weight:600;color:var(--ink2)}
+/* photo slot */
+.slot{margin-top:22px;padding:9px}
+.slot .in{height:300px;background:var(--sand);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;border:1px dashed rgba(184,80,40,.3);border-radius:12px}
+.slot .in svg{width:30px;height:30px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.slot .in b{font-family:'Tajawal';font-weight:800;font-size:17px;color:var(--ink)}
+.slot .in span{font-size:12px;color:var(--ink2);text-align:center;max-width:220px;line-height:1.75}
+.slot .cap{font-size:13.5px;font-weight:500;line-height:1.7;color:var(--ink2);margin:12px 3px 1px}
+/* goals */
+.list{list-style:none;margin-top:22px}
+.list li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--sand);align-items:flex-start}
+.list li:last-child{border-bottom:0}
+.list .n{flex:none;font-family:'Tajawal';font-weight:800;font-size:20px;color:var(--acc);line-height:1.5;width:26px}
+.list .tx{font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.8}
+/* values */
+.vals{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.val{font-family:'Tajawal';font-weight:700;font-size:13.5px;color:var(--w);border:1px solid var(--sand);border-radius:100px;padding:9px 16px;background:rgba(255,255,255,.06)}
+/* activities */
+.acts{margin-top:20px}
+.vcard{position:relative;height:206px;background:var(--acc);border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:var(--sh)}
+.vcard .pl{width:58px;height:58px;border-radius:50%;border:2px solid var(--sand);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1)}
+.vcard .pl svg{width:17px;height:17px;fill:var(--w);margin-inline-start:3px}
+.vcard .kind{position:absolute;bottom:12px;inset-inline-start:13px;font-family:'Tajawal';font-weight:700;font-size:10.5px;color:var(--w);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:100px;padding:2px 10px}
+.acap{display:flex;justify-content:space-between;margin-top:10px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.acap b{font-family:'Tajawal';font-weight:800;font-size:13.5px;color:var(--ink)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pslot{background:var(--w);border:1px solid var(--sand);border-radius:14px;padding:7px;box-shadow:var(--sh)}
+.pslot .im{height:106px;background:var(--sand);border:1px dashed rgba(184,80,40,.3);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.pslot .im svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pslot span{display:block;font-family:'Tajawal';font-weight:600;font-size:10.5px;color:var(--ink2);padding:7px 2px 2px}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-family:'Tajawal';font-weight:800;font-size:13px;color:var(--acc);border-bottom:3px solid var(--acc);padding-bottom:3px}
+/* contact */
+.join{margin:0 22px;padding:26px 20px 22px;border-top:4px solid var(--acc)}
+.join .eyebrow{color:var(--acc)}
+.join h2{font-size:30px}
+.join p{font-size:14px;color:var(--ink2);margin-top:10px}
+.join .b{display:flex;height:54px;margin-top:18px;border-radius:999px;background:var(--acc);color:var(--w);align-items:center;justify-content:center;gap:8px;font-family:'Tajawal';font-weight:800;font-size:15.5px;box-shadow:0 10px 22px rgba(184,80,40,.26)}
+.join .b svg{width:16px;height:16px;fill:none;stroke:var(--w);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.join .ln{display:flex;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid var(--sand);font-size:11.5px;font-weight:600;color:var(--ink2)}
+.why{margin-top:16px;padding:14px 15px 15px;background:var(--bg);border:1px solid var(--sand);border-radius:14px}
+.why .wh{font-family:'Tajawal';font-weight:800;font-size:13.5px;color:var(--acc);display:flex;align-items:center;gap:7px}
+.why .wh em{width:5px;height:5px;border-radius:50%;background:var(--acc);display:block}
+.why ol{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.why li{display:flex;gap:9px;font-size:12.8px;line-height:1.65;color:var(--ink)}
+.why li b{font-family:'Tajawal';font-weight:800;font-size:16px;line-height:1.5;color:var(--acc);flex:none;width:18px;text-align:center}
+.join .why + .b{margin-top:16px}
+.pslot .im.has{border:0;padding:0}
+.pslot .im img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}
+.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slot .in.photo{display:block;padding:0;overflow:hidden;position:relative;border-style:solid;border-color:var(--sand);background:var(--sand)}
+.slot .in.photo img{display:block;width:100%;height:298px;object-fit:cover;object-position:center;border-radius:11px}
+/* join form (modal) */
+.ov{position:fixed;inset:0;background:rgba(66,56,51,.52);display:none;z-index:80;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{width:100%;max-width:430px;background:var(--w);border-radius:22px 22px 0 0;padding:20px 20px 24px;max-height:92vh;overflow-y:auto;box-shadow:0 -18px 40px rgba(66,56,51,.28)}
+.sheet .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sheet h3{font-family:'Tajawal';font-weight:800;font-size:24px;color:var(--ink);line-height:1.3}
+.sheet .sub{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.7}
+.x{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--sand);background:var(--bg);color:var(--ink2);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Tajawal'}
+.fld{margin-top:14px}
+.fld label{display:block;font-family:'Tajawal';font-weight:700;font-size:13px;color:var(--ink);margin-bottom:6px}
+.fld label i{color:var(--acc);font-style:normal}
+.fld input,.fld select{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--sand);background:var(--bg);padding:0 14px;font-family:'PlexAr',sans-serif;font-size:14px;color:var(--ink)}
+.fld input::placeholder{color:#A2968E}
+.fld select{appearance:none;-webkit-appearance:none;padding-left:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B5F58' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;background-size:16px}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--acc);background:var(--w)}
+.fld.bad input,.fld.bad select{border-color:var(--acc);background:#FDF2ED}
+.msg{display:none;margin-top:5px;font-size:11.5px;font-weight:600;color:var(--acc)}
+.fld.bad .msg{display:block}
+.send{width:100%;height:54px;margin-top:20px;border:0;border-radius:999px;background:var(--acc);color:var(--w);font-family:'Tajawal';font-weight:800;font-size:15.5px;box-shadow:0 10px 22px rgba(184,80,40,.26);cursor:pointer}
+.note{margin-top:10px;font-size:11px;color:var(--ink2);text-align:center;line-height:1.7}
+.done{display:none;text-align:center;padding:8px 0 2px}
+.done .ic{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:var(--bg);border:1px solid var(--sand);display:flex;align-items:center;justify-content:center}
+.done .ic svg{width:26px;height:26px;stroke:var(--acc);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.done h3{font-size:22px}
+.done p{font-size:12.8px;color:var(--ink2);margin-top:8px;line-height:1.85}
+.done .close2{margin-top:16px;width:100%;height:50px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font-family:'Tajawal';font-weight:700;font-size:15px;cursor:pointer}
+/* door reveal (scroll-driven, JS only) */
+/* الباب المقفول اللي بيتفتح مع النزول */
+.doors{position:absolute;inset:0;display:none;overflow:hidden;border-radius:11px}
+.doors.on{display:block}
+.dframe{position:absolute;left:0;top:-9.4%;width:100%;height:118.8%;perspective:820px;perspective-origin:50% 50%;transform-style:preserve-3d}
+.dl,.dr{position:absolute;top:0;height:100%;width:50%;background-image:url('qift-door-closed.jpg');background-size:200% 100%;background-repeat:no-repeat;backface-visibility:hidden;will-change:transform}
+.dl{left:0;background-position:0 0;transform-origin:left center}
+.dr{left:50%;background-position:100% 0;transform-origin:right center}
+/* activities lightbox */
+.lb{position:fixed;inset:0;background:rgba(38,32,29,.93);z-index:120;display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lbstage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:56px 12px 76px}
+.lbstage img{max-width:100%;max-height:100%;border-radius:10px;display:block}
+.lbstage video{width:100%;max-height:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;display:block}
+.lbstage iframe{width:100%;aspect-ratio:16/9;max-height:100%;border:0;border-radius:10px;background:#000;display:block}
+.lbx{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(254,253,250,.45);background:rgba(254,253,250,.14);color:var(--w);font-family:'Tajawal';font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+.lbn{position:absolute;top:50%;margin-top:-19px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(254,253,250,.38);background:rgba(254,253,250,.12);color:var(--w);font-size:20px;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+.lb.multi .lbn{display:flex}
+.lbn.p{inset-inline-start:10px}
+.lbn.n{inset-inline-end:10px}
+.lbcap{position:absolute;bottom:18px;inset-inline:0;text-align:center;color:var(--w);font-family:'Tajawal';font-weight:700;font-size:12.5px;padding:0 22px;line-height:1.6}
+.lbcap span{display:block;font-weight:400;font-size:11px;opacity:.72;margin-top:2px}
+.vcard video{pointer-events:none}
+.vcard.playable,.pslot.playable{cursor:pointer}
+/* معرض الأنشطة */
+.filmblock{margin-top:24px}
+.filmwrap{position:relative;display:block}
+.filmwrap img{display:block;width:100%;height:auto;border-radius:8px}
+.playbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(184,80,40,.92);border:2px solid rgba(254,253,250,.85);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(66,56,51,.28)}
+.playbtn svg{width:20px;height:20px;fill:var(--w);margin-inline-start:3px}
+.fcap{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.fcap b{font-family:'Tajawal';font-weight:800;font-size:13.5px;color:var(--ink)}
+.cat{margin-top:32px}
+.cath{display:flex;align-items:center;padding-bottom:11px;border-bottom:1px solid var(--sand)}
+.cath h3{font-family:'Tajawal';font-weight:800;font-size:19px;line-height:1.5;color:var(--ink);flex:1;letter-spacing:0}
+.gal{margin-top:13px}
+.row{display:flex;gap:9px;margin-top:9px;align-items:flex-start}
+.gal .row:first-child{margin-top:0}
+.shot{background:var(--w);border:1px solid var(--sand);border-radius:12px;padding:4px;min-width:0;box-shadow:var(--sh);box-sizing:border-box;cursor:pointer}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
+.shot.lead img{height:auto}
+.shot img[style*="aspect-ratio"]{height:auto}
+/* footer */
+footer{background:var(--acc);border-top:3px solid var(--sand);padding:26px 22px 28px;margin-top:34px;color:var(--w)}
+footer .fr{display:flex;align-items:center;gap:11px}
+footer .mk{width:40px;height:auto;flex:none;display:block}
+footer b{display:block;font-family:'Tajawal';font-weight:700;font-size:13.5px;color:var(--w);line-height:1.5}
+footer span{display:block;font-size:10px;font-weight:400;color:var(--w);line-height:1.6}
+footer .ln{display:flex;gap:16px;margin-top:18px;font-family:'Tajawal';font-weight:700;font-size:12px;color:var(--w)}
+footer .cc{margin-top:16px;padding-top:13px;border-top:1px solid rgba(254,253,250,.4);font-size:10px;font-weight:400;color:var(--w)}
+.sec.dark p{color:var(--w);font-weight:400}
+</style>
+</head>
+<body>
+<header>
+  <img class="mark" src="qift-logo-cream.png" alt="أصدقاء بيت العيلة المصرية" width="34" height="35">
+  <div class="brand"><b>أصدقاء بيت العيلة المصرية</b><span>مدرسة قفط الثانوية المشتركة</span></div>
+  <div class="menu"><i></i><i></i><i></i></div>
+</header>
+
+<section class="hero" id="home">
+  <div class="kick"><em></em>جماعة مدرسية · قفط، قنا</div>
+  <h1><span>الوطن بيت واحد</span><span>يتسع لكل ولاده</span></h1>
+  <div class="rule"></div>
+  <p>إحنا أصدقاء بيت العيلة المصرية، جماعة في مدرسة قفط الثانوية المشتركة. بنشتغل على فكرة واحدة: إن اختلافنا مش سبب للفرقة، وإن المحبة والتسامح هما اللي بيجمعوا الناس.</p>
+  <div class="cta">
+    <a class="btn p" href="#contact" data-join>انضم إلينا<svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg></a>
+    <a class="btn s" href="#about">اعرف عننا</a>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="eyebrow">عن الجماعة</div>
+  <h2>إحنا مين</h2>
+  <p>جماعة أصدقاء بيت العيلة المصرية مبادرة طلابية في مدرسة قفط الثانوية المشتركة. فكرتها بسيطة: إن الطلبة يعرفوا بعض، ويتكلموا مع بعض، ويحسّوا إنهم جزء من حاجة أكبر منهم، وطن واحد بيجمعهم كلهم.</p>
+  <div class="card quote">
+    <p>وقف شيخ الأزهر وبابا الكنيسة جنب بعض بعد أحداث الإسكندرية، وقالوا للناس إن الوطن بيت واحد. المشهد ده هو الفكرة اللي بنشتغل عليها.</p>
+    <small>الفكرة اللي بنشتغل عليها</small>
+  </div>
+  <div class="card slot" id="doorSlot">
+    <div class="in photo">
+      <img src="qift-family-photo.jpg" alt="باب خشب قديم مفتوح على حوش بيت فيه شجر وأصص فخار">
+      <div class="doors" id="doors" aria-hidden="true"><div class="dframe"><div class="dl"></div><div class="dr"></div></div></div>
+    </div>
+    <div class="cap">كلنا من بيت واحد، مهما اختلفت الأبواب.</div>
+  </div>
+</section>
+
+<section class="sec dark" id="message">
+  <div class="eyebrow">رسالتنا وفلسفتنا</div>
+  <h2>اللي بنشتغل عليه</h2>
+  <p>رسالتنا إننا ننشر الوعي بوحدة النسيج الوطني، ونزرع قيم المواطنة والتسامح والمحبة في جيل واعي.</p>
+  <p>وفلسفتنا إن الاختلاف مش خلاف. البلد بتتسع للجميع، وكل واحد فيها مسؤول عنها وعن اللي جنبه. عشان كده بنرفض العنف والتطرف، وبنشوف إن الحوار والاحترام هما الطريق الوحيد اللي بيبني.</p>
+</section>
+
+<section class="sec" id="goals">
+  <div class="eyebrow">أهدافنا</div>
+  <h2>عايزين نوصل لإيه</h2>
+  <ul class="list">
+    <li><span class="n">٠١</span><span class="tx">نوصّل فكرة وحدة النسيج الوطني لأكبر عدد من الناس.</span></li>
+    <li><span class="n">٠٢</span><span class="tx">نفتح حوار بين الطلبة من كل الخلفيات.</span></li>
+    <li><span class="n">٠٣</span><span class="tx">نعزّز الانتماء والمواطنة في المدرسة والمجتمع.</span></li>
+    <li><span class="n">٠٤</span><span class="tx">نرفض العنف والتطرف، ونوضّح خطرهم على الجميع.</span></li>
+  </ul>
+</section>
+
+<section class="sec dark" id="values">
+  <div class="eyebrow">قيمنا</div>
+  <h2>اللي بيمشّينا</h2>
+  <div class="vals">
+    <span class="val">وحدة النسيج الوطني</span><span class="val">المواطنة</span><span class="val">التسامح</span><span class="val">المحبة</span><span class="val">نبذ العنف والتطرف</span><span class="val">الانتماء</span><span class="val">التعايش</span>
+  </div>
+</section>
+
+<section class="sec" id="works">
+  <div class="eyebrow">أنشطتنا</div>
+  <h2>من الشغل</h2>
+  <p>أنشطة الجماعة اللي بنعملها في المدرسة وبرّاها، وصور وفيديوهات من الشغل.</p>
+  <div class="acts" id="acts"><div class="cat filmblock"><div class="gal"><div class="row"><div class="shot lead filmwrap" style="flex:346 1 0px" data-lb data-type="video" data-src="qift-film.mp4" data-title="فيلم الجماعة" role="button" tabindex="0" aria-label="فيلم الجماعة، افتح"><img src="qift-film-poster.jpg" alt="غلاف فيلم الجماعة" style="aspect-ratio:0.5625"><span class="playbtn"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></div></div></div><div class="fcap"><b>فيلم الجماعة</b><span>٢:٥١ دقيقة</span></div></div><div class="cat"><div class="cath"><h3>مهرجان رياضي – وطن واحد قلب واحد</h3></div><div class="gal"><div class="row"><div class="shot lead" style="flex:346 1 0px" data-lb data-type="photo" data-src="qift-sport-1.jpg" data-title="مهرجان رياضي – وطن واحد قلب واحد — صورة ١" role="button" tabindex="0" aria-label="مهرجان رياضي – وطن واحد قلب واحد — صورة ١، افتح"><img src="qift-sport-1.jpg" alt="مهرجان رياضي – وطن واحد قلب واحد — صورة ١" style="aspect-ratio:1.9058"></div></div><div class="row"><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-sport-2.jpg" data-title="مهرجان رياضي – وطن واحد قلب واحد — صورة ٢" role="button" tabindex="0" aria-label="مهرجان رياضي – وطن واحد قلب واحد — صورة ٢، افتح"><img src="qift-sport-2.jpg" alt="مهرجان رياضي – وطن واحد قلب واحد — صورة ٢" style="aspect-ratio:1.9291".0625"></div><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-sport-3.jpg" data-title="مهرجان رياضي – وطن واحد قلب واحد — صورة ٣" role="button" tabindex="0" aria-label="مهرجان رياضي – وطن واحد قلب واحد — صورة ٣، افتح"><img src="qift-sport-3.jpg" alt="مهرجان رياضي – وطن واحد قلب واحد — صورة ٣" style="aspect-ratio:1.9291"></div></div><div class="row"><div class="shot lead" style="flex:346 1 0px" data-lb data-type="photo" data-src="qift-sport-4.jpg" data-title="مهرجان رياضي – وطن واحد قلب واحد — صورة ٤" role="button" tabindex="0" aria-label="مهرجان رياضي – وطن واحد قلب واحد — صورة ٤، افتح"><img src="qift-sport-4.jpg" alt="مهرجان رياضي – وطن واحد قلب واحد — صورة ٤" style="aspect-ratio:1.9076"></div></div></div></div><div class="cat"><div class="cath"><h3>حلقة نقاشية</h3></div><div class="gal"><div class="row"><div class="shot lead" style="flex:346 1 0px" data-lb data-type="photo" data-src="qift-disc-1.jpg" data-title="حلقة نقاشية — صورة ١" role="button" tabindex="0" aria-label="حلقة نقاشية — صورة ١، افتح"><img src="qift-disc-1.jpg" alt="حلقة نقاشية — صورة ١" style="aspect-ratio:1.7778"></div></div><div class="row"><div class="shot" style="flex:250.5 1 0px" data-lb data-type="photo" data-src="qift-disc-2.jpg" data-title="حلقة نقاشية — صورة ٢" role="button" tabindex="0" aria-label="حلقة نقاشية — صورة ٢، افتح"><img src="qift-disc-2.jpg" alt="حلقة نقاشية — صورة ٢" style="aspect-ratio:1.7883"4926"></div><div class="shot" style="flex:86.5 1 0px" data-lb data-type="photo" data-src="qift-disc-3.jpg" data-title="حلقة نقاشية — صورة ٣" role="button" tabindex="0" aria-label="حلقة نقاشية — صورة ٣، افتح"><img src="qift-disc-3.jpg" alt="حلقة نقاشية — صورة ٣" style="aspect-ratio:0.5789"></div></div><div class="row"><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-disc-4.jpg" data-title="حلقة نقاشية — صورة ٤" role="button" tabindex="0" aria-label="حلقة نقاشية — صورة ٤، افتح"><img src="qift-disc-4.jpg" alt="حلقة نقاشية — صورة ٤" style="aspect-ratio:1.7953"></div><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-disc-5.jpg" data-title="حلقة نقاشية — صورة ٥" role="button" tabindex="0" aria-label="حلقة نقاشية — صورة ٥، افتح"><img src="qift-disc-5.jpg" alt="حلقة نقاشية — صورة ٥" style="aspect-ratio:1.7953"></div></div><div class="row"><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-disc-6.jpg" data-title="حلقة نقاشية — صورة ٦" role="button" tabindex="0" aria-label="حلقة نقاشية — صورة ٦، افتح"><img src="qift-disc-6.jpg" alt="حلقة نقاشية — صورة ٦" style="aspect-ratio:1.7993"></div><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-disc-7.jpg" data-title="حلقة نقاشية — صورة ٧" role="button" tabindex="0" aria-label="حلقة نقاشية — صورة ٧، افتح"><img src="qift-disc-7.jpg" alt="حلقة نقاشية — صورة ٧" style="aspect-ratio:1.7993"></div></div></div></div><div class="cat"><div class="cath"><h3>يوم إذاعي</h3></div><div class="gal"><div class="row"><div class="shot lead" style="flex:346 1 0px" data-lb data-type="photo" data-src="qift-radio-1.jpg" data-title="يوم إذاعي — صورة ١" role="button" tabindex="0" aria-label="يوم إذاعي — صورة ١، افتح"><img src="qift-radio-1.jpg" alt="يوم إذاعي — صورة ١" style="aspect-ratio:2.2222"></div></div><div class="row"><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-radio-2.jpg" data-title="يوم إذاعي — صورة ٢" role="button" tabindex="0" aria-label="يوم إذاعي — صورة ٢، افتح"><img src="qift-radio-2.jpg" alt="يوم إذاعي — صورة ٢" style="aspect-ratio:2.2511".7405"></div><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-radio-3.jpg" data-title="يوم إذاعي — صورة ٣" role="button" tabindex="0" aria-label="يوم إذاعي — صورة ٣، افتح"><img src="qift-radio-3.jpg" alt="يوم إذاعي — صورة ٣" style="aspect-ratio:2.2511"></div></div></div></div><div class="cat"><div class="cath"><h3>زيارة دير المحروسة</h3></div><div class="gal"><div class="row"><div class="shot lead" style="flex:346 1 0px" data-lb data-type="photo" data-src="qift-mon-1.jpg" data-title="زيارة دير المحروسة — صورة ١" role="button" tabindex="0" aria-label="زيارة دير المحروسة — صورة ١، افتح"><img src="qift-mon-1.jpg" alt="زيارة دير المحروسة — صورة ١" style="aspect-ratio:1.3333"></div></div><div class="row"><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-mon-2.jpg" data-title="زيارة دير المحروسة — صورة ٢" role="button" tabindex="0" aria-label="زيارة دير المحروسة — صورة ٢، افتح"><img src="qift-mon-2.jpg" alt="زيارة دير المحروسة — صورة ٢" style="aspect-ratio:1.3499"8427"></div><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-mon-3.jpg" data-title="زيارة دير المحروسة — صورة ٣" role="button" tabindex="0" aria-label="زيارة دير المحروسة — صورة ٣، افتح"><img src="qift-mon-3.jpg" alt="زيارة دير المحروسة — صورة ٣" style="aspect-ratio:1.3499"></div></div><div class="row"><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-mon-4.jpg" data-title="زيارة دير المحروسة — صورة ٤" role="button" tabindex="0" aria-label="زيارة دير المحروسة — صورة ٤، افتح"><img src="qift-mon-4.jpg" alt="زيارة دير المحروسة — صورة ٤" style="aspect-ratio:1.3499"></div><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-mon-5.jpg" data-title="زيارة دير المحروسة — صورة ٥" role="button" tabindex="0" aria-label="زيارة دير المحروسة — صورة ٥، افتح"><img src="qift-mon-5.jpg" alt="زيارة دير المحروسة — صورة ٥" style="aspect-ratio:1.3499"></div></div><div class="row"><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-mon-6.jpg" data-title="زيارة دير المحروسة — صورة ٦" role="button" tabindex="0" aria-label="زيارة دير المحروسة — صورة ٦، افتح"><img src="qift-mon-6.jpg" alt="زيارة دير المحروسة — صورة ٦" style="aspect-ratio:1.3499"></div><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-mon-7.jpg" data-title="زيارة دير المحروسة — صورة ٧" role="button" tabindex="0" aria-label="زيارة دير المحروسة — صورة ٧، افتح"><img src="qift-mon-7.jpg" alt="زيارة دير المحروسة — صورة ٧" style="aspect-ratio:1.3499"></div></div><div class="row"><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-mon-8.jpg" data-title="زيارة دير المحروسة — صورة ٨" role="button" tabindex="0" aria-label="زيارة دير المحروسة — صورة ٨، افتح"><img src="qift-mon-8.jpg" alt="زيارة دير المحروسة — صورة ٨" style="aspect-ratio:1.3499"></div><div class="shot" style="flex:168.5 1 0px" data-lb data-type="photo" data-src="qift-mon-9.jpg" data-title="زيارة دير المحروسة — صورة ٩" role="button" tabindex="0" aria-label="زيارة دير المحروسة — صورة ٩، افتح"><img src="qift-mon-9.jpg" alt="زيارة دير المحروسة — صورة ٩" style="aspect-ratio:1.3499"></div></div><div class="row"><div class="shot lead" style="flex:346 1 0px" data-lb data-type="photo" data-src="qift-mon-10.jpg" data-title="زيارة دير المحروسة — صورة ١٠" role="button" tabindex="0" aria-label="زيارة دير المحروسة — صورة ١٠، افتح"><img src="qift-mon-10.jpg" alt="زيارة دير المحروسة — صورة ١٠" style="aspect-ratio:1.3333"></div></div></div></div></div>
+</section>
+
+<section class="sec" id="contact" style="padding-top:0">
+  <div class="card join">
+    <div class="eyebrow">تواصل معانا</div>
+    <h2>تحب تبقى معانا؟</h2>
+    <p>ابعتلنا طلبك من هنا.</p>
+    <div class="why">
+      <div class="wh"><em></em>ليه تنضم؟</div>
+      <ol>
+        <li><b>١</b><span>اسمك يبقى مع الجماعة في الأنشطة (المعرض، اليوم الثقافي، الرحلات).</span></li>
+        <li><b>٢</b><span>توصلك مواعيد الأنشطة والإعلانات.</span></li>
+        <li><b>٣</b><span>تقدر تقترح أفكار وتساعد في التنظيم.</span></li>
+      </ol>
+    </div>
+    <a class="b" href="#" data-join>انضم إلينا<svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg></a>
+    <div class="ln"><span>مدرسة قفط الثانوية المشتركة</span><span>قفط، قنا</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fr">
+    <img class="mk" src="qift-logo-cream.png" alt="أصدقاء بيت العيلة المصرية" width="40" height="41">
+    <div><b>أصدقاء بيت العيلة المصرية</b><span>مدرسة قفط الثانوية المشتركة · قفط، قنا</span></div>
+  </div>
+  <div class="ln"><a href="#about">عن الجماعة</a><a href="#works">أنشطتنا</a><a href="#contact">تواصل معانا</a></div>
+  <div class="cc">© 2026 أصدقاء بيت العيلة المصرية. جميع الحقوق محفوظة.</div>
+</footer>
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="معرض الأنشطة">
+  <button class="lbx" type="button" id="lbX" aria-label="إغلاق">✕</button>
+  <button class="lbn p" type="button" id="lbP" aria-label="اللي قبله">‹</button>
+  <button class="lbn n" type="button" id="lbN" aria-label="اللي بعده">›</button>
+  <div class="lbstage" id="lbStage"></div>
+  <div class="lbcap" id="lbCap"></div>
+</div>
+
+<div class="ov" id="joinOv" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+    <div class="hd">
+      <div>
+        <h3 id="joinTitle">انضم إلينا</h3>
+        <div class="sub">الخانات اللي عليها * مطلوبة.</div>
+      </div>
+      <button class="x" type="button" id="joinX" aria-label="إغلاق">✕</button>
+    </div>
+
+    <form id="joinForm" novalidate>
+      <div class="fld" id="f-name">
+        <label for="j-name">الاسم <i>*</i></label>
+        <input id="j-name" name="name" type="text" autocomplete="name" placeholder="اسمك زي ما تحب نناديك بيه">
+        <div class="msg">اكتب اسمك.</div>
+      </div>
+
+      <div class="fld" id="f-grade">
+        <label for="j-grade">الصف <i>*</i></label>
+        <select id="j-grade" name="grade">
+          <option value="">اختار صفك</option>
+          <option value="أولى ثانوي">أولى ثانوي</option>
+          <option value="تانية ثانوي">تانية ثانوي</option>
+          <option value="تالتة ثانوي">تالتة ثانوي</option>
+        </select>
+        <div class="msg">اختار صفك.</div>
+      </div>
+
+      <div class="fld" id="f-phone">
+        <label for="j-phone">رقم الموبايل <i>*</i></label>
+        <input id="j-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx">
+        <div class="msg">اكتب رقم موبايل صح، زي 01012345678.</div>
+      </div>
+
+      <div class="fld" id="f-why">
+        <label for="j-why">وعايز تشارك في إيه؟</label>
+        <input id="j-why" name="interest" type="text" placeholder="اختياري">
+        <div class="msg"></div>
+      </div>
+
+      <button class="send" type="submit">ابعت الطلب</button>
+      <div class="note">بياناتك بتستخدم للتواصل معاك بخصوص الانضمام بس.</div>
+    </form>
+
+    <div class="done" id="joinDone">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3>تم إرسال طلبك.</h3>
+      <p>شكراً إنك عايز تنضم لينا.</p>
+      <button class="close2" type="button" id="joinDoneX">تمام</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== فورم الانضمام ===== */
+(function(){
+  var ov=document.getElementById('joinOv'), form=document.getElementById('joinForm'), done=document.getElementById('joinDone');
+  var lastFocus=null;
+
+  function openForm(e){
+    if(e){ e.preventDefault(); }
+    lastFocus=document.activeElement;
+    ov.classList.add('on'); ov.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow='hidden';
+    setTimeout(function(){ var n=document.getElementById('j-name'); if(n) n.focus(); },80);
+  }
+  function closeForm(){
+    ov.classList.remove('on'); ov.setAttribute('aria-hidden','true');
+    document.documentElement.style.overflow='';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function resetForm(){
+    form.reset(); done.style.display='none'; form.style.display='';
+    var f=form.querySelectorAll('.fld'); for(var i=0;i<f.length;i++) f[i].classList.remove('bad');
+  }
+
+  var openers=document.querySelectorAll('[data-join]');
+  for(var i=0;i<openers.length;i++) openers[i].addEventListener('click', openForm);
+  document.getElementById('joinX').addEventListener('click', closeForm);
+  document.getElementById('joinDoneX').addEventListener('click', function(){ closeForm(); resetForm(); });
+  ov.addEventListener('click', function(e){ if(e.target===ov) closeForm(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && ov.classList.contains('on')) closeForm(); });
+
+  /* الأرقام العربي تتحوّل لاتيني قبل الفحص */
+  function normPhone(v){
+    var ar='٠١٢٣٤٥٦٧٨٩';
+    var s=String(v||'').replace(/[٠-٩]/g,function(d){ return ar.indexOf(d); }).replace(/[^0-9+]/g,'');
+    s=s.replace(/^\+/,'');
+    if(s.indexOf('0020')===0) s=s.slice(4);
+    if(s.indexOf('20')===0 && s.length===12) s=s.slice(2);
+    return s;
+  }
+
+  function setBad(id,bad){ document.getElementById(id).classList.toggle('bad', !!bad); }
+
+  function check(){
+    var nameEl=document.getElementById('j-name'), gradeEl=document.getElementById('j-grade'), phoneEl=document.getElementById('j-phone');
+    var name=(nameEl.value||'').trim(), grade=gradeEl.value, phone=normPhone(phoneEl.value);
+    var badName=name.length<2, badGrade=!grade, badPhone=!/^01[0125][0-9]{8}$/.test(phone);
+    setBad('f-name',badName); setBad('f-grade',badGrade); setBad('f-phone',badPhone);
+    if(badName){ nameEl.focus(); return null; }
+    if(badGrade){ gradeEl.focus(); return null; }
+    if(badPhone){ phoneEl.focus(); return null; }
+    return {name:name, grade:grade, phone:phone};
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok=check();
+    if(!ok) return;
+
+    /* ============================================================
+       الفورم لسه مش موصّل بأي حاجة: مفيش إرسال ومفيش تخزين.
+       هنا المكان الوحيد اللي هيتبعت منه الطلب لما نوصّله.
+       الخطوة الجاية: فورم جوجل (Google Form) بيتفتح أو بيتبعت له
+       هنا، والردود بتتجمّع في شيت على حساب جوجل بتاع الجماعة.
+       مفيش أي حاجة تانية في الصفحة بتبعت أو بتخزّن بيانات.
+       ============================================================ */
+
+    form.style.display='none'; done.style.display='block';
+    document.getElementById('joinDone').scrollIntoView({block:'nearest'});
+  });
+
+  var inputs=form.querySelectorAll('input,select');
+  for(var k=0;k<inputs.length;k++){
+    inputs[k].addEventListener('input', function(){
+      var box=this.closest('.fld'); if(box) box.classList.remove('bad');
+    });
+    inputs[k].addEventListener('change', function(){
+      var box=this.closest('.fld'); if(box) box.classList.remove('bad');
+    });
+  }
+})();
+</script>
+<script>
+/* ===== الباب بيتفتح مع النزول =====
+   الصورة الأصلية هي اللي تحت. الطبقة اللي فوق دي باب مقفول مبني من نفس الصورة
+   (نفس الضلفة متكررة ومعكوسة عشان تبقى ضلفتين مقفولين في نص الباب).
+   أول ما القسم يقرّب، الضلفتين بيفتحوا للبرّه على المفصلات، وفي الآخر الطبقة بتختفي
+   فتبقى الصورة زي ما هي معتمدة بالظبط. لو الجهاز مش بيشغل الحركة، الطبقة مش بتظهر أصلاً. */
+(function(){
+  var slot=document.getElementById('doorSlot'), doors=document.getElementById('doors');
+  if(!slot||!doors||!window.requestAnimationFrame) return;
+  var dl=doors.querySelector('.dl'), dr=doors.querySelector('.dr');
+  if(!dl||!dr) return;
+  var reduce=false;
+  try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(reduce) return;
+  doors.classList.add('on');
+  var done=false, ticking=false, ANGLE=84;
+  function frame(){
+    ticking=false;
+    if(done) return;
+    var r=slot.getBoundingClientRect();
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    var p=(vh*0.95-r.top)/(vh*0.6);
+    if(p<0) p=0;
+    if(p>1) p=1;
+    var e=1-Math.pow(1-p,2.4);
+    if(p>=1){
+      done=true;
+      doors.classList.remove('on');
+      dl.style.transform=''; dr.style.transform='';
+      return;
+    }
+    dl.style.transform='rotateY('+(ANGLE*e).toFixed(2)+'deg)';
+    dr.style.transform='rotateY('+(-ANGLE*e).toFixed(2)+'deg)';
+    doors.style.opacity=(p>0.9?(1-(p-0.9)/0.1):1).toFixed(3);
+  }
+  function tick(){ if(!ticking && !done){ ticking=true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll',tick,{passive:true});
+  window.addEventListener('resize',tick,{passive:true});
+  frame();
+})();
+
+/* ===== معرض الأنشطة ===== */
+(function(){
+  var lb=document.getElementById('lb'), stage=document.getElementById('lbStage'), cap=document.getElementById('lbCap');
+  if(!lb || !stage) return;
+  var items=[], idx=0, opened=false, pushed=false, cur=null;
+
+  function collect(el){ var scope=(el&&el.closest)?el.closest('.gal'):null; items=[].slice.call((scope||document).querySelectorAll('[data-lb]')); }
+  function show(i){
+    if(!items.length) return;
+    idx=(i%items.length+items.length)%items.length;
+    var el=items[idx], type=el.getAttribute('data-type'), src=el.getAttribute('data-src'), title=el.getAttribute('data-title')||'';
+    stage.innerHTML=''; cur=null;
+    if(type==='embed'){
+      var f=document.createElement('iframe');
+      f.src=src;
+      f.setAttribute('allow','autoplay; fullscreen; encrypted-media; picture-in-picture');
+      f.setAttribute('allowfullscreen','');
+      f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      stage.appendChild(f);
+    } else if(type==='video'){
+      var v=document.createElement('video');
+      v.src=src; v.controls=true; v.setAttribute('playsinline',''); v.preload='metadata';
+      stage.appendChild(v); cur=v;
+    } else {
+      var im=document.createElement('img');
+      im.src=src; im.alt=title; stage.appendChild(im);
+    }
+    cap.innerHTML=title+(items.length>1?'<span>'+(idx+1)+' / '+items.length+'</span>':'');
+    lb.classList.toggle('multi',items.length>1);
+  }
+  function open(el){
+    collect(el);
+    var i=items.indexOf(el); if(i<0) return;
+    opened=true;
+    lb.classList.add('on'); lb.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow='hidden';
+    show(i);
+    try{ history.pushState({lb:1},''); pushed=true; }catch(e){ pushed=false; }
+  }
+  function close(skipHist){
+    if(!opened) return;
+    opened=false;
+    lb.classList.remove('on'); lb.setAttribute('aria-hidden','true');
+    document.documentElement.style.overflow='';
+    if(cur && cur.tagName==='VIDEO'){ try{ cur.pause(); }catch(e){} }
+    stage.innerHTML=''; cur=null;
+    if(pushed && !skipHist){ pushed=false; try{ history.back(); }catch(e){} } else { pushed=false; }
+  }
+  function move(d){ if(opened) show(idx+d); }
+
+  document.addEventListener('click',function(e){
+    var el=e.target.closest?e.target.closest('[data-lb]'):null;
+    if(el){ e.preventDefault(); open(el); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(opened){
+      if(e.key==='Escape'){ close(); }
+      else if(e.key==='ArrowLeft'){ move(1); }
+      else if(e.key==='ArrowRight'){ move(-1); }
+      return;
+    }
+    if(e.key==='Enter'||e.key===' '){
+      var a=document.activeElement;
+      if(a && a.hasAttribute && a.hasAttribute('data-lb')){ e.preventDefault(); open(a); }
+    }
+  });
+  document.getElementById('lbX').addEventListener('click',function(){ close(); });
+  document.getElementById('lbP').addEventListener('click',function(){ move(-1); });
+  document.getElementById('lbN').addEventListener('click',function(){ move(1); });
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target===stage) close(); });
+  window.addEventListener('popstate',function(){ if(opened) close(true); });
+
+  var sx=0, sy=0, sw=false;
+  stage.addEventListener('touchstart',function(e){ var t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; sw=true; },{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(!sw) return; sw=false;
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.4) move(dx<0?1:-1);
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
