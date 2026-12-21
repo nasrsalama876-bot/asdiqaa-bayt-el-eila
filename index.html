@@ -546,5 +546,18 @@ footer .cc{margin-top:16px;padding-top:13px;border-top:1px solid rgba(254,253,25
   },{passive:true});
 })();
 </script>
+<script>
+/* fit the fixed 390 column to narrower phones (360 css px screens) */
+(function(){
+  function fit(){
+    var w=(window.visualViewport&&window.visualViewport.width)||document.documentElement.clientWidth||390;
+    var z=Math.min(1, w/390);
+    document.documentElement.style.zoom = (z<0.995)? String(z) : '';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+})();
+</script>
 </body>
 </html>
