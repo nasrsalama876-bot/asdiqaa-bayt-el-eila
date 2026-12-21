@@ -140,12 +140,23 @@ h2{font-weight:800;font-size:34px;line-height:1.28;margin-top:8px}
 .done .close2{margin-top:16px;width:100%;height:50px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font-family:'Tajawal';font-weight:700;font-size:15px;cursor:pointer}
 /* door reveal (scroll-driven, JS only) */
 /* الباب المقفول اللي بيتفتح مع النزول */
-.doors{position:absolute;inset:0;display:none;overflow:hidden;border-radius:11px}
+.doors{position:absolute;inset:0;display:none;overflow:hidden;border-radius:11px;z-index:3}
 .doors.on{display:block}
-.dframe{position:absolute;left:0;top:-9.4%;width:100%;height:118.8%;perspective:820px;perspective-origin:50% 50%;transform-style:preserve-3d}
-.dl,.dr{position:absolute;top:0;height:100%;width:50%;background-image:url('qift-door-closed.jpg');background-size:200% 100%;background-repeat:no-repeat;backface-visibility:hidden;will-change:transform}
-.dl{left:0;background-position:0 0;transform-origin:left center}
-.dr{left:50%;background-position:100% 0;transform-origin:right center}
+.dframe{position:absolute;inset:0;perspective:760px;perspective-origin:50% 46%;transform-style:preserve-3d}
+.leaf{position:absolute;top:0;height:100%;width:50%;transform-style:preserve-3d;will-change:transform,opacity;backface-visibility:hidden}
+.leaf .face{position:absolute;inset:0;background-image:url('qift-door-closed.jpg');background-size:200% 100%;background-repeat:no-repeat;will-change:filter}
+.leaf.L{left:0;transform-origin:left center}
+.leaf.L .face{background-position:0 0}
+.leaf.R{left:50%;transform-origin:right center}
+.leaf.R .face{background-position:100% 0}
+.leaf .edge{position:absolute;top:0;height:100%;width:7px;background:linear-gradient(to right,#3a2415,#6b4526 55%,#2e1c10);opacity:0;will-change:opacity}
+.leaf.L .edge{right:-7px}
+.leaf.R .edge{left:-7px}
+.dsh{position:absolute;top:0;height:100%;width:46%;opacity:0;pointer-events:none;will-change:opacity}
+.dsh.L{left:0;background:linear-gradient(to right,rgba(30,18,10,.62),rgba(30,18,10,.28) 45%,rgba(30,18,10,0))}
+.dsh.R{right:0;background:linear-gradient(to left,rgba(30,18,10,.62),rgba(30,18,10,.28) 45%,rgba(30,18,10,0))}
+.dseam{position:absolute;left:50%;top:0;width:2px;height:100%;margin-left:-1px;background:linear-gradient(to right,rgba(0,0,0,.55),rgba(0,0,0,.15));will-change:opacity}
+.dgrade{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(255,214,170,.10),rgba(40,24,12,.28));opacity:0;pointer-events:none}
 /* activities lightbox */
 .lb{position:fixed;inset:0;background:rgba(38,32,29,.93);z-index:120;display:none;align-items:center;justify-content:center}
 .lb.on{display:flex}
@@ -220,7 +231,7 @@ footer .cc{margin-top:16px;padding-top:13px;border-top:1px solid rgba(254,253,25
   <div class="card slot" id="doorSlot">
     <div class="in photo">
       <img src="qift-family-photo.jpg" alt="باب خشب قديم مفتوح على حوش بيت فيه شجر وأصص فخار">
-      <div class="doors" id="doors" aria-hidden="true"><div class="dframe"><div class="dl"></div><div class="dr"></div></div></div>
+      <div class="doors" id="doors" aria-hidden="true"><div class="dframe"><div class="leaf L"><div class="face"></div><div class="edge"></div></div><div class="leaf R"><div class="face"></div><div class="edge"></div></div><div class="dsh L"></div><div class="dsh R"></div><div class="dseam"></div><div class="dgrade"></div></div></div>
     </div>
     <div class="cap">كلنا من بيت واحد، مهما اختلفت الأبواب.</div>
   </div>
@@ -429,124 +440,59 @@ footer .cc{margin-top:16px;padding-top:13px;border-top:1px solid rgba(254,253,25
 </script>
 <script>
 /* ===== الباب بيتفتح مع النزول =====
-   الصورة الأصلية هي اللي تحت. الطبقة اللي فوق دي باب مقفول مبني من نفس الصورة
-   (نفس الضلفة متكررة ومعكوسة عشان تبقى ضلفتين مقفولين في نص الباب).
-   أول ما القسم يقرّب، الضلفتين بيفتحوا للبرّه على المفصلات، وفي الآخر الطبقة بتختفي
-   فتبقى الصورة زي ما هي معتمدة بالظبط. لو الجهاز مش بيشغل الحركة، الطبقة مش بتظهر أصلاً. */
+   الطبقة اللي فوق دي باب مقفول مبني من صورة الباب المقفول، ضلفتين على مفصلات حقيقية
+   (الضلفة بتلف حول طرفها الخارجي بـ rotateY وجوّاها perspective، فبتتقصّر بالمنظور
+   ووشها بيغمق كل ما تبعد عن النور، وبتعمل ظل على الحيطة اللي وراها وحدّة خشب عند طرفها).
+   أول ما القسم يقرّب الضلفتين بيفتحوا لوحدهم، وفي الآخر الطبقة بتسيح فتبقى الصورة
+   زي ما هي معتمدة بالظبط. لو الجهاز مش بيشغل الحركة، الطبقة مش بتظهر أصلاً. */
 (function(){
   var slot=document.getElementById('doorSlot'), doors=document.getElementById('doors');
   if(!slot||!doors||!window.requestAnimationFrame) return;
-  var dl=doors.querySelector('.dl'), dr=doors.querySelector('.dr');
-  if(!dl||!dr) return;
+  var L=doors.querySelector('.leaf.L'), R=doors.querySelector('.leaf.R');
+  if(!L||!R) return;
+  var fL=L.querySelector('.face'), fR=R.querySelector('.face');
+  var eL=L.querySelector('.edge'), eR=R.querySelector('.edge');
+  var sL=doors.querySelector('.dsh.L'), sR=doors.querySelector('.dsh.R');
+  var seam=doors.querySelector('.dseam'), grade=doors.querySelector('.dgrade');
   var reduce=false;
   try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   if(reduce) return;
   doors.classList.add('on');
   var done=false, ticking=false, ANGLE=84;
+  function ease(t){ return t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
   function frame(){
     ticking=false;
     if(done) return;
     var r=slot.getBoundingClientRect();
     var vh=window.innerHeight||document.documentElement.clientHeight;
-    var p=(vh*0.95-r.top)/(vh*0.6);
+    var p=(vh*0.92-r.top)/(vh*0.78);
     if(p<0) p=0;
     if(p>1) p=1;
-    var e=1-Math.pow(1-p,2.4);
     if(p>=1){
       done=true;
       doors.classList.remove('on');
-      dl.style.transform=''; dr.style.transform='';
+      L.style.transform=''; R.style.transform='';
       return;
     }
-    dl.style.transform='rotateY('+(ANGLE*e).toFixed(2)+'deg)';
-    dr.style.transform='rotateY('+(-ANGLE*e).toFixed(2)+'deg)';
-    doors.style.opacity=(p>0.9?(1-(p-0.9)/0.1):1).toFixed(3);
+    var a=ANGLE*ease(p), rad=a*Math.PI/180;
+    L.style.transform='rotateY('+a.toFixed(2)+'deg)';
+    R.style.transform='rotateY('+(-a).toFixed(2)+'deg)';
+    var sh=1-0.42*Math.sin(rad), sat=1-0.25*Math.sin(rad);
+    fL.style.filter='brightness('+sh.toFixed(3)+') saturate('+sat.toFixed(3)+')';
+    fR.style.filter=fL.style.filter;
+    var edge=Math.min(1,Math.sin(rad)*1.6).toFixed(2);
+    eL.style.opacity=edge; eR.style.opacity=edge;
+    var so=Math.min(0.72,Math.sin(rad)*0.95).toFixed(2);
+    sL.style.opacity=so; sR.style.opacity=so;
+    var fade=a<62?1:Math.max(0,1-(a-62)/22);
+    L.style.opacity=fade.toFixed(2); R.style.opacity=fade.toFixed(2);
+    seam.style.opacity=Math.max(0,1-a/20).toFixed(2);
+    grade.style.opacity=Math.min(0.8,a/70).toFixed(2);
   }
   function tick(){ if(!ticking && !done){ ticking=true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll',tick,{passive:true});
   window.addEventListener('resize',tick,{passive:true});
   frame();
-})();
-
-/* ===== معرض الأنشطة ===== */
-(function(){
-  var lb=document.getElementById('lb'), stage=document.getElementById('lbStage'), cap=document.getElementById('lbCap');
-  if(!lb || !stage) return;
-  var items=[], idx=0, opened=false, pushed=false, cur=null;
-
-  function collect(el){ var scope=(el&&el.closest)?el.closest('.gal'):null; items=[].slice.call((scope||document).querySelectorAll('[data-lb]')); }
-  function show(i){
-    if(!items.length) return;
-    idx=(i%items.length+items.length)%items.length;
-    var el=items[idx], type=el.getAttribute('data-type'), src=el.getAttribute('data-src'), title=el.getAttribute('data-title')||'';
-    stage.innerHTML=''; cur=null;
-    if(type==='embed'){
-      var f=document.createElement('iframe');
-      f.src=src;
-      f.setAttribute('allow','autoplay; fullscreen; encrypted-media; picture-in-picture');
-      f.setAttribute('allowfullscreen','');
-      f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-      stage.appendChild(f);
-    } else if(type==='video'){
-      var v=document.createElement('video');
-      v.src=src; v.controls=true; v.setAttribute('playsinline',''); v.preload='metadata';
-      stage.appendChild(v); cur=v;
-    } else {
-      var im=document.createElement('img');
-      im.src=src; im.alt=title; stage.appendChild(im);
-    }
-    cap.innerHTML=title+(items.length>1?'<span>'+(idx+1)+' / '+items.length+'</span>':'');
-    lb.classList.toggle('multi',items.length>1);
-  }
-  function open(el){
-    collect(el);
-    var i=items.indexOf(el); if(i<0) return;
-    opened=true;
-    lb.classList.add('on'); lb.setAttribute('aria-hidden','false');
-    document.documentElement.style.overflow='hidden';
-    show(i);
-    try{ history.pushState({lb:1},''); pushed=true; }catch(e){ pushed=false; }
-  }
-  function close(skipHist){
-    if(!opened) return;
-    opened=false;
-    lb.classList.remove('on'); lb.setAttribute('aria-hidden','true');
-    document.documentElement.style.overflow='';
-    if(cur && cur.tagName==='VIDEO'){ try{ cur.pause(); }catch(e){} }
-    stage.innerHTML=''; cur=null;
-    if(pushed && !skipHist){ pushed=false; try{ history.back(); }catch(e){} } else { pushed=false; }
-  }
-  function move(d){ if(opened) show(idx+d); }
-
-  document.addEventListener('click',function(e){
-    var el=e.target.closest?e.target.closest('[data-lb]'):null;
-    if(el){ e.preventDefault(); open(el); }
-  });
-  document.addEventListener('keydown',function(e){
-    if(opened){
-      if(e.key==='Escape'){ close(); }
-      else if(e.key==='ArrowLeft'){ move(1); }
-      else if(e.key==='ArrowRight'){ move(-1); }
-      return;
-    }
-    if(e.key==='Enter'||e.key===' '){
-      var a=document.activeElement;
-      if(a && a.hasAttribute && a.hasAttribute('data-lb')){ e.preventDefault(); open(a); }
-    }
-  });
-  document.getElementById('lbX').addEventListener('click',function(){ close(); });
-  document.getElementById('lbP').addEventListener('click',function(){ move(-1); });
-  document.getElementById('lbN').addEventListener('click',function(){ move(1); });
-  lb.addEventListener('click',function(e){ if(e.target===lb||e.target===stage) close(); });
-  window.addEventListener('popstate',function(){ if(opened) close(true); });
-
-  var sx=0, sy=0, sw=false;
-  stage.addEventListener('touchstart',function(e){ var t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; sw=true; },{passive:true});
-  stage.addEventListener('touchend',function(e){
-    if(!sw) return; sw=false;
-    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
-    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.4) move(dx<0?1:-1);
-  },{passive:true});
 })();
 </script>
 </body>
