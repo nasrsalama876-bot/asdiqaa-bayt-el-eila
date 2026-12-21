@@ -140,6 +140,12 @@ h2{font-weight:800;font-size:34px;line-height:1.28;margin-top:8px}
 .done .close2{margin-top:16px;width:100%;height:50px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font-family:'Tajawal';font-weight:700;font-size:15px;cursor:pointer}
 /* door reveal (scroll-driven, JS only) */
 /* الباب المقفول اللي بيتفتح مع النزول */
+/* door block: bigger, edge to edge */
+#doorSlot{margin:22px -22px 0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+#doorSlot .in.photo{border:0;border-radius:0;background:transparent;height:auto;overflow:hidden}
+#doorSlot .in.photo img{height:auto;aspect-ratio:640/700;border-radius:0}
+#doorSlot .doors{border-radius:0}
+#doorSlot .cap{padding:0 22px;margin:12px 0 1px}
 .doors{position:absolute;inset:0;display:none;overflow:hidden;border-radius:11px;z-index:3}
 .doors.on{display:block}
 .dframe{position:absolute;inset:0;perspective:760px;perspective-origin:50% 46%;transform-style:preserve-3d}
@@ -458,8 +464,15 @@ footer .cc{margin-top:16px;padding-top:13px;border-top:1px solid rgba(254,253,25
   try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   if(reduce) return;
   doors.classList.add('on');
-  var done=false, ticking=false, ANGLE=84;
-  function ease(t){ return t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+  var done=false, ticking=false;
+  // Two pushes: a first shove to half, a beat where it rests, then the second push all the way.
+  var STAGE1=42, STAGE2=84, P_HALF=0.42, P_HOLD=0.52;
+  function push(t){ return 1-Math.pow(1-t,2.2); }
+  function angleFor(p){
+    if(p<=P_HALF) return STAGE1*push(p/P_HALF);
+    if(p<P_HOLD) return STAGE1 + 1.4*((p-P_HALF)/(P_HOLD-P_HALF));
+    return STAGE1 + (STAGE2-STAGE1)*push((p-P_HOLD)/(1-P_HOLD));
+  }
   function frame(){
     ticking=false;
     if(done) return;
@@ -474,20 +487,20 @@ footer .cc{margin-top:16px;padding-top:13px;border-top:1px solid rgba(254,253,25
       L.style.transform=''; R.style.transform='';
       return;
     }
-    var a=ANGLE*ease(p), rad=a*Math.PI/180;
+    var a=angleFor(p), rad=a*Math.PI/180;
     L.style.transform='rotateY('+a.toFixed(2)+'deg)';
     R.style.transform='rotateY('+(-a).toFixed(2)+'deg)';
-    var sh=1-0.42*Math.sin(rad), sat=1-0.25*Math.sin(rad);
+    var sh=1-0.15*Math.sin(rad), sat=1-0.06*Math.sin(rad);
     fL.style.filter='brightness('+sh.toFixed(3)+') saturate('+sat.toFixed(3)+')';
     fR.style.filter=fL.style.filter;
     var edge=Math.min(1,Math.sin(rad)*1.6).toFixed(2);
     eL.style.opacity=edge; eR.style.opacity=edge;
-    var so=Math.min(0.72,Math.sin(rad)*0.95).toFixed(2);
+    var so=Math.min(0.38,Math.sin(rad)*0.5).toFixed(2);
     sL.style.opacity=so; sR.style.opacity=so;
     var fade=a<62?1:Math.max(0,1-(a-62)/22);
     L.style.opacity=fade.toFixed(2); R.style.opacity=fade.toFixed(2);
     seam.style.opacity=Math.max(0,1-a/20).toFixed(2);
-    grade.style.opacity=Math.min(0.8,a/70).toFixed(2);
+    grade.style.opacity=Math.min(0.45,a/70).toFixed(2);
   }
   function tick(){ if(!ticking && !done){ ticking=true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll',tick,{passive:true});
