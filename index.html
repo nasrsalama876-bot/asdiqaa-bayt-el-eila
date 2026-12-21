@@ -138,6 +138,9 @@ h2{font-weight:800;font-size:34px;line-height:1.28;margin-top:8px}
 .done h3{font-size:22px}
 .done p{font-size:12.8px;color:var(--ink2);margin-top:8px;line-height:1.85}
 .done .close2{margin-top:16px;width:100%;height:50px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font-family:'Tajawal';font-weight:700;font-size:15px;cursor:pointer}
+.jnotice{margin-top:16px}
+.jnotice h4{font-family:'Tajawal';font-weight:800;font-size:18px;color:var(--ink);line-height:1.6}
+.jnotice p{margin-top:10px;font-size:13.5px;color:var(--ink2);line-height:1.9}
 /* door reveal (scroll-driven, JS only) */
 /* الباب المقفول اللي بيتفتح مع النزول */
 /* door block: bigger, edge to edge */
@@ -315,133 +318,43 @@ footer .cc{margin-top:16px;padding-top:13px;border-top:1px solid rgba(254,253,25
     <div class="hd">
       <div>
         <h3 id="joinTitle">انضم إلينا</h3>
-        <div class="sub">الخانات اللي عليها * مطلوبة.</div>
       </div>
       <button class="x" type="button" id="joinX" aria-label="إغلاق">✕</button>
     </div>
 
-    <form id="joinForm" novalidate>
-      <div class="fld" id="f-name">
-        <label for="j-name">الاسم <i>*</i></label>
-        <input id="j-name" name="name" type="text" autocomplete="name" placeholder="اسمك زي ما تحب نناديك بيه">
-        <div class="msg">اكتب اسمك.</div>
-      </div>
-
-      <div class="fld" id="f-grade">
-        <label for="j-grade">الصف <i>*</i></label>
-        <select id="j-grade" name="grade">
-          <option value="">اختار صفك</option>
-          <option value="أولى ثانوي">أولى ثانوي</option>
-          <option value="تانية ثانوي">تانية ثانوي</option>
-          <option value="تالتة ثانوي">تالتة ثانوي</option>
-        </select>
-        <div class="msg">اختار صفك.</div>
-      </div>
-
-      <div class="fld" id="f-phone">
-        <label for="j-phone">رقم الموبايل <i>*</i></label>
-        <input id="j-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx">
-        <div class="msg">اكتب رقم موبايل صح، زي 01012345678.</div>
-      </div>
-
-      <div class="fld" id="f-why">
-        <label for="j-why">وعايز تشارك في إيه؟</label>
-        <input id="j-why" name="interest" type="text" placeholder="اختياري">
-        <div class="msg"></div>
-      </div>
-
-      <button class="send" type="submit">ابعت الطلب</button>
-      <div class="note">بياناتك بتستخدم للتواصل معاك بخصوص الانضمام بس.</div>
-    </form>
-
-    <div class="done" id="joinDone">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
-      <h3>تم إرسال طلبك.</h3>
-      <p>شكراً إنك عايز تنضم لينا.</p>
-      <button class="close2" type="button" id="joinDoneX">تمام</button>
+    <div class="jnotice">
+      <h4>التسجيل لسه مش مفتوح.</h4>
+      <p>مفيش فورم بنستلم بيه طلبات انضمام دلوقتي، فمفيش أي بيانات بتتاخد منك على الصفحة دي.</p>
+      <p>أول ما التسجيل يفتح هننزّل الإعلان هنا على الصفحة.</p>
     </div>
+    <button class="send" type="button" id="joinOk">تمام</button>
   </div>
 </div>
 
 <script>
-/* ===== فورم الانضمام ===== */
+/* ===== شيت الانضمام =====
+   مفيش فورم ومفيش إرسال: التسجيل لسه مش مفتوح، والشيت بيقول ده بصراحة.
+   مفيش أي بيانات بتتاخد ولا بتتخزّن ولا بتتبعت من الصفحة دي. */
 (function(){
-  var ov=document.getElementById('joinOv'), form=document.getElementById('joinForm'), done=document.getElementById('joinDone');
-  var lastFocus=null;
-
+  var ov=document.getElementById('joinOv'), lastFocus=null;
   function openForm(e){
     if(e){ e.preventDefault(); }
     lastFocus=document.activeElement;
     ov.classList.add('on'); ov.setAttribute('aria-hidden','false');
     document.documentElement.style.overflow='hidden';
-    setTimeout(function(){ var n=document.getElementById('j-name'); if(n) n.focus(); },80);
+    setTimeout(function(){ var b=document.getElementById('joinOk'); if(b) b.focus(); },80);
   }
   function closeForm(){
     ov.classList.remove('on'); ov.setAttribute('aria-hidden','true');
     document.documentElement.style.overflow='';
     if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  function resetForm(){
-    form.reset(); done.style.display='none'; form.style.display='';
-    var f=form.querySelectorAll('.fld'); for(var i=0;i<f.length;i++) f[i].classList.remove('bad');
-  }
-
   var openers=document.querySelectorAll('[data-join]');
   for(var i=0;i<openers.length;i++) openers[i].addEventListener('click', openForm);
   document.getElementById('joinX').addEventListener('click', closeForm);
-  document.getElementById('joinDoneX').addEventListener('click', function(){ closeForm(); resetForm(); });
+  var ok=document.getElementById('joinOk'); if(ok) ok.addEventListener('click', closeForm);
   ov.addEventListener('click', function(e){ if(e.target===ov) closeForm(); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && ov.classList.contains('on')) closeForm(); });
-
-  /* الأرقام العربي تتحوّل لاتيني قبل الفحص */
-  function normPhone(v){
-    var ar='٠١٢٣٤٥٦٧٨٩';
-    var s=String(v||'').replace(/[٠-٩]/g,function(d){ return ar.indexOf(d); }).replace(/[^0-9+]/g,'');
-    s=s.replace(/^\+/,'');
-    if(s.indexOf('0020')===0) s=s.slice(4);
-    if(s.indexOf('20')===0 && s.length===12) s=s.slice(2);
-    return s;
-  }
-
-  function setBad(id,bad){ document.getElementById(id).classList.toggle('bad', !!bad); }
-
-  function check(){
-    var nameEl=document.getElementById('j-name'), gradeEl=document.getElementById('j-grade'), phoneEl=document.getElementById('j-phone');
-    var name=(nameEl.value||'').trim(), grade=gradeEl.value, phone=normPhone(phoneEl.value);
-    var badName=name.length<2, badGrade=!grade, badPhone=!/^01[0125][0-9]{8}$/.test(phone);
-    setBad('f-name',badName); setBad('f-grade',badGrade); setBad('f-phone',badPhone);
-    if(badName){ nameEl.focus(); return null; }
-    if(badGrade){ gradeEl.focus(); return null; }
-    if(badPhone){ phoneEl.focus(); return null; }
-    return {name:name, grade:grade, phone:phone};
-  }
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var ok=check();
-    if(!ok) return;
-
-    /* ============================================================
-       الفورم لسه مش موصّل بأي حاجة: مفيش إرسال ومفيش تخزين.
-       هنا المكان الوحيد اللي هيتبعت منه الطلب لما نوصّله.
-       الخطوة الجاية: فورم جوجل (Google Form) بيتفتح أو بيتبعت له
-       هنا، والردود بتتجمّع في شيت على حساب جوجل بتاع الجماعة.
-       مفيش أي حاجة تانية في الصفحة بتبعت أو بتخزّن بيانات.
-       ============================================================ */
-
-    form.style.display='none'; done.style.display='block';
-    document.getElementById('joinDone').scrollIntoView({block:'nearest'});
-  });
-
-  var inputs=form.querySelectorAll('input,select');
-  for(var k=0;k<inputs.length;k++){
-    inputs[k].addEventListener('input', function(){
-      var box=this.closest('.fld'); if(box) box.classList.remove('bad');
-    });
-    inputs[k].addEventListener('change', function(){
-      var box=this.closest('.fld'); if(box) box.classList.remove('bad');
-    });
-  }
 })();
 </script>
 <script>
